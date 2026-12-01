@@ -1,0 +1,213 @@
+
+/* Basic Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #19183B;
+    --secondary: #708993;
+    --accent: #A1C2BD;
+    --background: #E7F2EF;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--primary);
+    line-height: 1.6;
+}
+
+/* Header - Flexbox */
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+}
+
+.heading h1 {
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--secondary);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--secondary);
+    transition: all 0.25s ease;
+}
+
+.light {
+    background: white;
+    color: var(--primary);
+}
+
+/* Hero Section */
+.banner {
+    background: var(--background);
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    animation: appear 1s ease;
+}
+
+.banner div {
+    flex: 1;
+}
+
+.banner h1 {
+    font-size: 42px;
+}
+
+.banner p {
+    margin: 20px 0;
+    color: var(--secondary);
+}
+
+.banner img {
+    width: 45%;
+    border-radius: 12px;
+}
+
+/* Grid Cards */
+.stats, .section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+article {
+    background: var(--background);
+    padding: 25px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+article:hover {
+    transform: translateY(-5px);
+}
+
+article p, article li {
+    color: var(--secondary);
+}
+
+ul {
+    padding-left: 20px;
+    text-align: left;
+}
+
+.popular {
+    background: var(--primary);
+    color: white;
+}
+
+.popular li {
+    color: var(--accent);
+}
+
+/* Features and FAQ */
+.features {
+    background: var(--background);
+}
+
+.features p {
+    margin: 15px;
+}
+
+/* Contact Form */
+form {
+    max-width: 500px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+}
+
+textarea {
+    height: 100px;
+}
+
+/* Footer */
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Animation */
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .heading, .banner {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .banner img {
+        width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .heading {
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    .section, .stats {
+        padding: 40px 5%;
+    }
+}
